@@ -1,0 +1,6 @@
+.devnote { border-bottom: 1px solid var(--line); background: var(--graphite-2); padding: 10px var(--gutter); font-size: 14px; }
+.devnote-in { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.devnote-in p { margin: 0; color: var(--muted); flex: 1 1 32ch; }
+.devnote-tag { font: 600 11px/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember-tint); border: 1px solid currentColor; border-radius: var(--radius); padding: 5px 7px; flex: none; }
+.devnote-in a { color: var(--ember-tint); white-space: nowrap; padding: 6px 0; }
+.devnote-in a:hover { color: var(--bone); }

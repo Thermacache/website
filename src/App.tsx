@@ -4,6 +4,7 @@ import { LazyMotion, MotionConfig } from 'motion/react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import PwaPrompt from './components/PwaPrompt'
+import DevNotice from './components/DevNotice'
 import Home from './pages/Home'
 
 const Technology = lazy(() => import('./pages/Technology'))
@@ -36,6 +37,7 @@ export default function App() {
     <LazyMotion features={motionFeatures} strict>
       <a className="skip" href="#main">Skip to content</a>
       <Nav />
+      <DevNotice />
       <main id="main" tabIndex={-1}>
         <Suspense fallback={<div style={{ minHeight: '100vh' }} aria-busy="true" />}>
           <Routes>
