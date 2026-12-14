@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>ThermaCache AI · Cache-aware, power-aware LLM routing</title>
+    <meta name="description" content="ThermaCache is a Layer-7 inference gateway that routes each LLM request using KV-cache affinity together with GPU temperature, power draw, queue depth and VRAM pressure. Drop-in for vLLM, SGLang, TensorRT-LLM and Ollama." />
+    <meta name="theme-color" content="#191919" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="__SITE_URL__/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ThermaCache" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ThermaCache AI" />
+    <meta property="og:title" content="ThermaCache AI · Route every LLM request to the GPU with its cache and the headroom to serve it" />
+    <meta property="og:description" content="A Layer-7 inference gateway that scores cache affinity, GPU temperature, power, queue depth and VRAM pressure before each request is dispatched." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ThermaCache gateway routing a request across a cluster of eight GPUs" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ThermaCache AI" />
+    <meta name="twitter:description" content="Cache-aware and power-aware routing for LLM inference clusters." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "ThermaCache AI",
+            "url": "__SITE_URL__/",
+            "logo": "__SITE_URL__/icons/icon-512.png",
+            "founder": { "@type": "Person", "name": "Reyhan Singh", "jobTitle": "Founder and Lead Architect" },
+            "sameAs": ["https://github.com/thermacache"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "ThermaCache",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux",
+            "description": "Layer-7 inference gateway for LLM serving clusters that jointly optimises KV-cache affinity and GPU thermal and power headroom."
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="font:16px/1.6 system-ui,sans-serif;color:#ECDBBA;background:#191919;padding:32px;max-width:640px">
+        <h1>ThermaCache AI</h1>
+        <p>A Layer-7 inference gateway that routes each LLM request using KV-cache affinity together with GPU temperature, power draw, queue depth and VRAM pressure. This site needs JavaScript for its interactive diagrams.</p>
+        <p><a style="color:#E2664A" href="https://github.com/thermacache">ThermaCache on GitHub</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

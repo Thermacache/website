@@ -1,0 +1,11 @@
+.foot { border-top: 1px solid var(--line); padding: 56px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px)); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.foot-grid nav, .foot-grid > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.foot-grid a, .foot-grid button.linklike { color: var(--bone); text-decoration: none; padding: 8px 0; font-size: 15px; }
+.foot-grid a:hover { color: var(--ember-tint); }
+.foot-h { font: 600 14px/1.4 var(--f-body); color: var(--muted); margin: 0 0 6px; letter-spacing: 0; }
+.foot-line { margin-top: 14px; font-size: 15px; max-width: 36ch; }
+.foot-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
+@media (max-width: 720px) { .foot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .foot-grid > div:first-child { grid-column: 1 / -1; } }
+button.linklike { background: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+button.linklike svg { width: 16px; height: 16px; }

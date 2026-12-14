@@ -1,0 +1,25 @@
+.form-card { background: var(--graphite-2); border: 1px solid var(--line); padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 16px; }
+.form-card h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 0; }
+.form-sub { margin: -8px 0 4px; font-size: 15px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: 15px; }
+.field input, .field select, .field textarea { font: 16px/1.4 var(--f-body); color: var(--bone); background: var(--graphite); border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 11px 12px; min-height: 48px; width: 100%; }
+.field textarea { resize: vertical; min-height: 110px; }
+.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--bone) 50%), linear-gradient(135deg, var(--bone) 50%, transparent 50%); background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ember-tint); outline: 2px solid rgba(226, 102, 74, 0.35); outline-offset: 0; }
+.field-err input, .field-err select, .field-err textarea { border-color: var(--ember-tint); }
+.err { margin: 0; color: var(--ember-tint); font-size: 14px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 480px) { .field-row { grid-template-columns: minmax(0, 1fr); } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-alert { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px 14px; border: 1px solid var(--line-strong); font-size: 15px; }
+.form-alert svg { width: 18px; height: 18px; flex: none; margin-top: 3px; }
+.form-alert-err { border-color: var(--ember-tint); background: rgba(200, 75, 49, 0.1); }
+.form-submit { width: 100%; }
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.form-done { align-items: flex-start; }
+.form-done > svg { width: 36px; height: 36px; color: var(--slate-tint); }
+.form-done:focus { outline: none; }
+.form-privacy { text-align: center; }

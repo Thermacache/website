@@ -1,0 +1,72 @@
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 clamp(24px, 4vw, 64px);
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  position: relative;
+}
+.story::before {
+  content: '';
+  position: absolute; inset: 0 0 auto 0; height: 100vh; pointer-events: none; z-index: -1;
+  background-image: radial-gradient(rgba(236, 219, 186, 0.09) 0.8px, transparent 0.8px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+.story-text { grid-column: 1; grid-row: 1; }
+.story-stage { grid-column: 2; grid-row: 1; }
+.ch { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; padding: 64px 0; }
+.ch-hero { min-height: calc(100vh - var(--nav-h)); padding-top: 32px; }
+.ch h2 { font-size: clamp(30px, 3.4vw, 46px); }
+.ch p { color: var(--muted); }
+.ch-hero h1 { margin-bottom: 24px; font-size: clamp(38px, 3.9vw, 60px); line-height: 1.02; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 36px; }
+.works { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+.works ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 0; padding: 0; }
+.works li { font-family: var(--f-mono); font-size: 13.5px; color: var(--bone); }
+
+.stage { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column; padding: 16px 0 20px; }
+.stage-view { position: relative; flex: 1; min-height: 0; }
+.stage-svg, .stage-3d { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.9s var(--ease); }
+.stage-svg { object-fit: contain; }
+.stage-hide { opacity: 0; }
+.stage-3d { opacity: 0; }
+.stage-in { opacity: 1; }
+.scene-canvas { width: 100% !important; height: 100% !important; touch-action: pan-y; }
+
+.readout { border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
+.readout-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-weight: 500; }
+.readout-head .muted { font-weight: 400; font-size: 13px; }
+.chips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.chip { position: relative; border: 1px solid var(--line); padding: 6px 7px 8px; font-family: var(--f-mono); font-size: 12px; line-height: 1.25; overflow: hidden; }
+.chip span { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.chip b { font-weight: 500; font-size: 14px; }
+.chip i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--slate-tint); transition: width 0.4s var(--ease); }
+.chip-hot { border-color: rgba(226, 102, 74, 0.6); }
+.chip-hot b { color: var(--ember-tint); }
+.chip-hot i { background: var(--ember); }
+.decision { margin: 10px 0 0; font-size: 14px; color: var(--muted); min-height: 2.6em; }
+.decision b { color: var(--bone); }
+
+.meter { display: grid; gap: 10px; margin-top: 8px; max-width: 420px; font-size: 14px; }
+.meter div { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: center; gap: 12px; }
+.meter i { display: block; height: 8px; background: var(--slate-tint); }
+.meter i.hot { background: var(--ember); }
+.meter small { font-size: 13px; }
+
+@media (max-width: 900px) {
+  .story { grid-template-columns: minmax(0, 1fr); }
+  .story-stage { grid-column: 1; grid-row: 1; position: sticky; top: var(--nav-h); z-index: 2; align-self: start; height: max(38vh, 270px); }
+  .stage { position: relative; top: 0; height: 100%; background: var(--graphite); padding: 4px 0 8px; }
+  .stage::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 28px; background: linear-gradient(var(--graphite), rgba(25, 25, 25, 0)); pointer-events: none; }
+  .story-stage { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); background: var(--graphite); }
+  .story-text { grid-row: 1; grid-column: 1; padding-top: max(38vh, 270px); }
+  .ch { min-height: 70vh; padding: 40px 0; justify-content: flex-start; }
+  .ch-hero { min-height: auto; padding-top: 24px; }
+  .chips { gap: 3px; }
+  .chip span { font-size: 9.5px; }
+  .chip b { font-size: 12px; }
+  .chip { padding: 3px 4px 5px; }
+  .decision { display: none; }
+}

@@ -1,0 +1,28 @@
+.nav { position: sticky; top: 0; z-index: 50; transition: background 0.25s var(--ease), border-color 0.25s var(--ease); border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top, 0px); }
+.nav-solid { background: rgba(25, 25, 25, 0.97); border-bottom-color: var(--line); }
+/* no backdrop-filter here: it would become the containing block of the fixed mobile sheet and clip it */
+.nav-in { max-width: calc(var(--max) + 2 * 0px); margin: 0 auto; height: var(--nav-h); padding: 0 var(--gutter); display: flex; align-items: center; gap: 24px; box-sizing: content-box; }
+@media (min-width: 1340px) { .nav-in { padding: 0 calc((100vw - var(--max)) / 2 - 0px); max-width: none; } }
+.nav-home { text-decoration: none; color: var(--bone); flex: none; }
+.logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-word { font: 650 19px/1 var(--f-display); font-stretch: 118%; letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 2px; margin-left: auto; }
+.nav-links a { color: var(--bone); text-decoration: none; font-size: 15px; padding: 10px 12px; border-radius: var(--radius); opacity: 0.86; }
+.nav-links a:hover, .nav-links a[aria-current='page'] { opacity: 1; background: rgba(236, 219, 186, 0.07); }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.nav-icon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--bone); border-radius: var(--radius); }
+.nav-icon:hover { background: rgba(236, 219, 186, 0.07); color: var(--bone); }
+.nav-icon svg { width: 20px; height: 20px; }
+.nav-cta { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.nav-menu { display: none; width: 44px; height: 44px; place-items: center; background: none; border: 1px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; }
+.nav-menu svg { width: 20px; height: 20px; }
+.sheet { display: none; }
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .nav-actions { margin-left: auto; }
+  .nav-menu { display: grid; }
+  .sheet-open { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; position: fixed; inset: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 0 0; background: var(--graphite); padding: 24px var(--gutter) calc(32px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
+  .sheet nav { display: flex; flex-direction: column; }
+  .sheet nav a { font: 600 28px/1.2 var(--f-display); font-stretch: 112%; color: var(--bone); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 520px) { .nav-cta { display: none; } }
