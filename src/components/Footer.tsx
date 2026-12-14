@@ -29,7 +29,7 @@ export default function Footer() {
       </div>
       <div className="wrap foot-base muted">
         <span>© {new Date().getFullYear()} ThermaCache AI</span>
-        <span>Prototype results are labelled by evidence type. Nothing here is a production benchmark.</span>
+        <span>Still in development: v0.1.0-alpha planned for Q1 2027. Prototype results are labelled by evidence type. Nothing here is a production benchmark.</span>
       </div>
     </footer>
   )

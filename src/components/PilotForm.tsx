@@ -110,7 +110,7 @@ export default function PilotForm() {
   return (
     <form className="form-card" onSubmit={submit} noValidate aria-labelledby={`${id}-title`}>
       <h2 id={`${id}-title`}>Request a pilot</h2>
-      <p className="muted form-sub">Takes a minute. We reply by email.</p>
+      <p className="muted form-sub">This registers early-access interest; ThermaCache is still in development. Takes a minute, and we reply by email.</p>
       {field('name', 'Name', <input {...aria('name')} value={f.name} onChange={set('name')} onBlur={blur('name')} autoComplete="name" required />)}
       {field('email', 'Work email', <input {...aria('email')} type="email" inputMode="email" value={f.email} onChange={set('email')} onBlur={blur('email')} autoComplete="email" required />)}
       {field('company', 'Company or team', <input {...aria('company')} value={f.company} onChange={set('company')} onBlur={blur('company')} autoComplete="organization" required />)}
