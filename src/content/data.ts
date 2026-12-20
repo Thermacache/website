@@ -6,7 +6,7 @@ export type Evidence = 'measured' | 'simulated' | 'target' | 'assumption' | 'mod
 
 export const evidenceText: Record<Evidence, { label: string; help: string }> = {
   measured: { label: 'Measured', help: 'Recorded on prototype hardware: Colab T4 or RTX 3050 Ti laptop GPU, small Qwen2.5 models.' },
-  simulated: { label: 'Simulated', help: 'From the 4-node cluster simulation, not from real GPUs.' },
+  simulated: { label: 'Simulated', help: 'From simulations or synthetic test harnesses, not from real GPU runs. Includes the 50-stream test.' },
   target: { label: 'Target', help: 'An engineering goal that has not been reached or measured yet.' },
   assumption: { label: 'Assumption', help: 'A modelling input that has not been measured. Tested in the Q1 2027 8×H100 run.' },
   modelled: { label: 'Modelled', help: 'Calculated from the assumption above, not observed.' },
@@ -19,9 +19,9 @@ export const runtimes = ['vLLM', 'SGLang', 'TensorRT-LLM', 'Ollama', 'OpenAI-com
 export type Headline = { value: string; title: string; detail: string; ev: Evidence }
 
 export const headlines: Headline[] = [
-  { value: '71.1%', title: 'Faster time to first token on cache hits', detail: '0.063 s on a hit vs 0.217 s on a miss, 50 parallel streams across 9 co-located models.', ev: 'measured' },
-  { value: '0', title: 'Out-of-memory crashes', detail: 'Across 9 co-located models under the 50-stream stress test, average queue 1.96.', ev: 'measured' },
-  { value: '61.2°C', title: 'Peak GPU temperature', detail: 'Same 50-stream test, under its 63°C limit, with a P99 latency of 1.047 s.', ev: 'measured' },
+  { value: '71.1%', title: 'Faster time to first token on cache hits', detail: 'Simulated 50-stream test (no model loaded, synthetic latencies). Not a measured result.', ev: 'simulated' },
+  { value: '0', title: 'Out-of-memory crashes', detail: 'Simulated 50-stream test; no GPU memory was allocated. Not a measured result.', ev: 'simulated' },
+  { value: '61.2°C', title: 'Peak GPU temperature', detail: 'Simulated 50-stream test (synthetic temperatures). Not a measured result.', ev: 'simulated' },
   { value: '64%', title: 'Lower P99 latency', detail: '6,421 ms vs 17,864 ms for cache-only routing in a 4-node model, zero throttling events.', ev: 'simulated' },
 ]
 
@@ -35,7 +35,7 @@ export const benchmarks: Bench[] = [
   { suite: 'Single model, live CUDA', setup: 'Qwen2.5-0.5B, 20 sequential requests', hit: '90.0% (18/20)', latency: '1.677 s cold, 0.488–0.555 s warm (0.600 s avg)', temp: '52.0°C', stability: '0 OOM', ev: 'measured' },
   { suite: 'Two models, live CUDA', setup: 'Qwen2.5-0.5B + 1.5B-Instruct, 20 requests', hit: '90.0% (18/20)', latency: '0.549 s avg (0.471–0.591 s)', temp: '63.0°C', stability: '0 OOM, failover worked on all 20 requests', ev: 'measured' },
   { suite: '9-model co-location', setup: '9 models on a 15 GB Colab GPU, 10 un-skewed requests', hit: '10.0%', latency: '0.727 s avg', temp: '54.0°C', stability: '0 OOM', ev: 'measured' },
-  { suite: '50-stream stress test', setup: '50 parallel workers, 9 co-located models', hit: '46.0% on a randomised stream', latency: '0.063 s hit vs 0.217 s miss, P99 1.047 s', temp: '61.2°C (limit 63°C)', stability: '0 OOM, average queue 1.96', ev: 'measured' },
+  { suite: '50-stream stress test', setup: '50 parallel workers, 9 co-located models', hit: '46.0% on a randomised stream', latency: '0.063 s hit vs 0.217 s miss, P99 1.047 s', temp: '61.2°C (limit 63°C)', stability: '0 OOM, average queue 1.96', ev: 'simulated' },
 ]
 
 export type Limitation = { found: string; fix: string; target: string }
@@ -68,7 +68,7 @@ export type Milestone = { when: string; title: string; body: string; state: 'don
 
 export const roadmap: Milestone[] = [
   { when: '2026', title: 'Prototype', body: 'Cluster simulation, single- and multi-model CUDA prototypes, and the 50-stream co-location stress test.', state: 'done' },
-  { when: 'Dec 2026', title: 'vLLM plugin', body: 'Plugin built and tested locally against mock engines; fast-path overhead profiled.', state: 'now' },
+  { when: 'Dec 2026', title: 'vLLM plugin', body: 'Prototype tested against mock engines only. No public plugin repository yet.', state: 'now' },
   { when: 'Q1 2027', title: 'Open alpha and H100 validation', body: 'v0.1.0-alpha developer preview on PyPI. 8×H100 run under skewed traffic to confirm, revise or reject the capacity assumption. Upstream RFCs to vLLM, SGLang and llm-d.', state: 'next' },
   { when: 'Then', title: 'Design-partner pilots', body: '14-day pilots on 2–8 GPU staging racks, using each partner’s own prompt traces.', state: 'next' },
 ]
