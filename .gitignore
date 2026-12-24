@@ -1,5 +1,8 @@
 node_modules
 dist
-.env
-.env.local
 .vercel
+
+# Environment files hold secrets. Only the template is tracked.
+.env
+.env.*
+!.env.example
