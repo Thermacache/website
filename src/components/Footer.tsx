@@ -24,6 +24,8 @@ export default function Footer() {
           <h2 className="foot-h">Elsewhere</h2>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer">GitHub</a>
           <Link to="/pilot">Contact</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms of Use</Link>
           <InstallButton />
         </div>
       </div>
