@@ -9,6 +9,8 @@ import Home from './pages/Home'
 
 const Technology = lazy(() => import('./pages/Technology'))
 const Pilot = lazy(() => import('./pages/Pilot'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+const Terms = lazy(() => import('./pages/Terms'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const motionFeatures = () => import('./lib/motionFeatures').then((m) => m.default)
 
@@ -16,6 +18,8 @@ const titles: Record<string, string> = {
   '/': 'ThermaCache AI · Cache-aware, power-aware LLM routing',
   '/technology': 'Technology · ThermaCache AI',
   '/pilot': 'Request a pilot · ThermaCache AI',
+  '/privacy': 'Privacy Policy · ThermaCache AI',
+  '/terms': 'Terms of Use · ThermaCache AI',
 }
 
 function useRouteEffects() {
@@ -44,6 +48,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/technology" element={<Technology />} />
             <Route path="/pilot" element={<Pilot />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

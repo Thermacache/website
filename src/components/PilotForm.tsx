@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { CircleCheck, LoaderCircle, Send, TriangleAlert, WifiOff } from 'lucide-react'
 import * as m from 'motion/react-m'
+import { Link } from 'react-router'
 import './form.css'
 
 type Fields = { name: string; email: string; company: string; gpus: string; stack: string; notes: string; website: string }
@@ -138,7 +139,7 @@ export default function PilotForm() {
       <button className="btn btn-primary form-submit" type="submit" disabled={state === 'sending' || !online}>
         {state === 'sending' ? <><LoaderCircle className="spin" aria-hidden="true" /> Sending</> : <><Send aria-hidden="true" /> Send pilot request</>}
       </button>
-      <p className="hint form-privacy">We use these details only to reply about a pilot.</p>
+      <p className="hint form-privacy">We use these details only to reply about a pilot. See our <Link to="/privacy">Privacy Policy</Link>.</p>
     </form>
   )
 }
