@@ -1,6 +1,6 @@
 # ThermaCache AI website
 
-Marketing site and pilot-request flow for ThermaCache AI. It is a single-page React app with a scroll-driven 3D cluster story, an interactive routing lab and an evidence-first economics section. It installs as a PWA, and one serverless function handles pilot requests.
+Marketing site and pilot-request flow for ThermaCache AI. It is a single-page React app with a scroll-driven 3D cluster story and a short status section that lists only results measured on real GPUs. It installs as a PWA, and one serverless function handles pilot requests.
 
 Design direction: "Ember and Slate" palette ([Color Hunt](https://colorhunt.co/palette/1919192d4263c84b31ecdbba)), with Oxide Computer as the lead reference. The approved Phase 1 proposal has the full rationale.
 

@@ -11,8 +11,7 @@ import './nav.css'
 const links = [
   { to: '/#problem', label: 'Problem' },
   { to: '/#how', label: 'How it works' },
-  { to: '/#evidence', label: 'Evidence' },
-  { to: '/#economics', label: 'Economics' },
+  { to: '/#status', label: 'Status' },
   { to: '/#roadmap', label: 'Roadmap' },
   { to: '/technology', label: 'Technology' },
 ]

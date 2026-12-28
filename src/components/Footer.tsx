@@ -16,7 +16,7 @@ export default function Footer() {
           <h2 className="foot-h">Site</h2>
           <Link to="/#problem">Problem</Link>
           <Link to="/#how">How it works</Link>
-          <Link to="/#evidence">Evidence</Link>
+          <Link to="/#status">Status</Link>
           <Link to="/technology">Technology</Link>
           <Link to="/pilot">Pilot programme</Link>
         </nav>

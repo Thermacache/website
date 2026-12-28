@@ -93,8 +93,8 @@ const alt: Record<Policy, string> = {
   arrival: 'Eight GPUs under the ThermaCache gateway, with requests routed to GPUs that hold the cached prompt prefix.',
   concentrate: 'Cache-only routing: every request goes to GPU 1, which overheats to 93 degrees while the others stay cool.',
   spread: 'Even spreading: all GPUs stay around 62 degrees but no GPU keeps the cached prefix.',
-  decide: 'ThermaCache decision: two GPUs with the cached prefix are sampled; GPU 1 at 84 degrees is skipped and GPU 3 at 58 degrees receives the request.',
-  telemetry: 'Telemetry loop: every GPU reports temperature, power and queue depth to the gateway.',
+  decide: 'ThermaCache outcome: GPU 1 at 84 degrees has the cached prefix but is too hot, so GPU 3 at 58 degrees, which also has it, receives the request.',
+  telemetry: 'The ThermaCache gateway in front of eight GPUs.',
 }
 
 export default function ClusterSVG({ policy, className }: { policy: Policy; className?: string }) {

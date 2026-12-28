@@ -7,7 +7,7 @@ export default function DevNotice() {
     <aside className="devnote" aria-label="Development status">
       <div className="wrap devnote-in">
         <span className="devnote-tag">In development</span>
-        <p>ThermaCache is in active development. Figures marked Target or Simulated are not yet measured; v0.1.0-alpha is planned for Q1 2027.</p>
+        <p>ThermaCache is in active development. The only results on this site are from real GPU tests, and heat testing is still to come.</p>
         <Link to="/pilot">Register early-access interest</Link>
       </div>
     </aside>

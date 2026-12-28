@@ -1,5 +1,5 @@
 // A small, deterministic-looking toy model that drives the story scene.
-// It illustrates routing behaviour; it is not a benchmark and its numbers are not measurements.
+// It illustrates outcomes only; it is not a benchmark, its numbers are not measurements, and it does not show how ThermaCache decides.
 
 export type Policy = 'arrival' | 'concentrate' | 'spread' | 'decide' | 'telemetry'
 
@@ -70,14 +70,11 @@ function pickTarget(s: SimState): { to: number; hit: boolean } {
     case 'telemetry': {
       let h = holders(s)
       if (h.length < 2) h = PREFIX_HOLDERS
-      const a = h[Math.floor(Math.random() * h.length)]
-      let b = h[Math.floor(Math.random() * h.length)]
-      if (b === a) b = h[(h.indexOf(a) + 1) % h.length]
-      // Joint score: cache hit minus heat and queue penalties. Illustrative weights.
-      const score = (i: number) => (g[i].kv > 0 ? 1 : 0) - Math.max(0, g[i].temp - 70) * 0.06 - g[i].load * 0.15
-      const chosen = score(a) >= score(b) ? a : b
-      const other = chosen === a ? b : a
-      s.decision = { cands: [a, b], chosen, skipped: g[other].temp > 75 ? other : null, at: s.clock }
+      // Illustration only: show the outcome (a cool GPU that has the cache), not how ThermaCache decides.
+      const byTemp = [...h].sort((x, y) => g[x].temp - g[y].temp)
+      const chosen = byTemp[0]
+      const other = byTemp[byTemp.length - 1]
+      s.decision = { cands: [other, chosen], chosen, skipped: g[other].temp > 75 ? other : null, at: s.clock }
       return { to: chosen, hit: g[chosen].kv > 0 }
     }
     default: {
@@ -118,7 +115,7 @@ export function step(s: SimState, dt: number) {
   if (s.policy === 'telemetry') {
     s.pulseIn -= dt
     if (s.pulseIn <= 0) {
-      s.pulseIn = 0.9 // the real daemon reports every 100 ms; slowed down here so it can be seen
+      s.pulseIn = 0.9 // slowed down so it can be seen
       for (let i = 0; i < GPU_COUNT; i++) {
         const slot = s.pulses.find((p) => !p.alive)
         if (slot) Object.assign(slot, { from: i, t: -i * 0.04, alive: true })

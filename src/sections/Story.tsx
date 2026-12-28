@@ -22,7 +22,7 @@ const chapterNames: Record<Policy, string> = {
   concentrate: 'Cache-only routing',
   spread: 'Even spreading',
   decide: 'ThermaCache routing',
-  telemetry: 'Telemetry loop',
+  telemetry: 'Drop-in gateway',
 }
 
 function Readout({ sim, policy, reduced }: { sim: ReturnType<typeof createSim>; policy: Policy; reduced: boolean }) {
@@ -53,8 +53,8 @@ function Readout({ sim, policy, reduced }: { sim: ReturnType<typeof createSim>; 
       </ul>
       {(policy === 'decide' || policy === 'telemetry') && d && (
         <p className="decision" aria-live="off">
-          Sampled GPU {d.cands[0] + 1} ({sim.gpus[d.cands[0]].temp.toFixed(0)}°) and GPU {d.cands[1] + 1} ({sim.gpus[d.cands[1]].temp.toFixed(0)}°). Sent to <b>GPU {d.chosen + 1}</b>
-          {d.skipped != null ? `; GPU ${d.skipped + 1} skipped for heat.` : '.'}
+          Sent to <b>GPU {d.chosen + 1}</b>
+          {d.skipped != null ? `; GPU ${d.skipped + 1} was too hot.` : '.'}
         </p>
       )}
     </div>
@@ -139,8 +139,8 @@ export default function Story() {
           <m.p className="kicker" {...rise(0)}>Layer-7 inference gateway for LLM clusters</m.p>
           <m.h1 id="hero-title" {...rise(0.06)}>Every request, routed to the GPU with its cache and the headroom to serve it.</m.h1>
           <m.p className="lede" {...rise(0.14)}>
-            ThermaCache scores KV-cache affinity, GPU temperature, power draw, queue depth and VRAM pressure together before each
-            request is dispatched. It sits in front of your existing serving stack, with no CUDA changes.
+            ThermaCache is a gateway that aims to keep KV-cache reuse high without letting GPUs run hot enough to slow down. It sits
+            in front of your existing serving stack, with no CUDA changes.
           </m.p>
           <m.div className="cta-row" {...rise(0.22)}>
             <Link to="/pilot" className="btn btn-primary">Request a pilot <ArrowRight aria-hidden="true" /></Link>
@@ -173,25 +173,22 @@ export default function Story() {
         </section>
 
         <section className="ch" id="how" data-ch={3} ref={reg(3)} aria-labelledby="ch3">
-          <p className="kicker">How ThermaCache decides</p>
-          <h2 id="ch3">It weighs cache and heat together, for every request.</h2>
+          <p className="kicker">What ThermaCache does</p>
+          <h2 id="ch3">It considers cache and heat together, for every request.</h2>
           <p>
-            For each request the gateway samples two GPUs (power of two choices) and scores both: a cache hit counts for a GPU, while queue
-            depth, heat above a safe junction temperature and VRAM pressure count against it. The better score wins, so a hot GPU with the
-            prefix can lose to a cool one that also has it.
+            Instead of choosing between cache reuse and cool GPUs, ThermaCache aims to keep both: requests still go where their cache
+            is, but not onto GPUs that are running too hot to serve them well.
           </p>
-          <p className="muted">When the chance of a cache hit is below 20%, it falls back to plain queue-depth and thermal balancing.</p>
+          <p className="muted">The design is patent pending, so we do not publish how it works internally.</p>
         </section>
 
         <section className="ch" data-ch={4} ref={reg(4)} aria-labelledby="ch4">
-          <p className="kicker">Two paths</p>
-          <h2 id="ch4">Hardware telemetry never touches the request path.</h2>
+          <p className="kicker">Drop-in</p>
+          <h2 id="ch4">It fits in front of the stack you already run.</h2>
           <p>
-            Node daemons push NVML and DCGM junction temperature, power draw and queue depth to the gateway every 100 ms. The request path
-            reads that table and never waits on a hardware query. A hysteresis filter smooths the weights over seconds, so routes do not
-            flap with the thermal inertia of cooling loops.
+            ThermaCache works with vLLM, SGLang and other OpenAI-compatible servers, with no changes to your models or CUDA code.
           </p>
-          <p className="muted">In the scene the pulses are slowed down so they can be seen.</p>
+          <p className="muted">The scene is an illustration, not measured data.</p>
         </section>
       </div>
       <div className="story-stage">

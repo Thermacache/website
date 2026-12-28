@@ -1,15 +1,11 @@
 import Story from '../sections/Story'
-import { Architecture, Economics, Evidence, Founder, Limitations, PilotBand, Roadmap, RoutingLab } from '../sections/Sections'
+import { Founder, PilotBand, Roadmap, Status } from '../sections/Sections'
 
 export default function Home() {
   return (
     <>
       <Story />
-      <Architecture />
-      <RoutingLab />
-      <Evidence />
-      <Limitations />
-      <Economics />
+      <Status />
       <Roadmap />
       <PilotBand />
       <Founder />
