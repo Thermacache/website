@@ -70,74 +70,34 @@ api/pilot.ts            pilot request handler (validation, honeypot, rate limit,
 index.html              SEO head: title, description, canonical, OG/Twitter, JSON-LD, noscript
 public/                 favicon.svg, apple-touch-icon, PWA icons, og-image.png, robots.txt
 scripts/                make-icons.mjs + og.html (regenerate icons/OG), supabase.sql
-src/content/data.ts     every number and claim on the site, with its evidence label
-src/scene/              sim.ts (toy cluster model), ClusterScene.tsx (R3F), ClusterSVG.tsx (poster + fallback)
-src/sections/           Story (hero + scroll chapters), Sections (architecture, lab, evidence, economics, …)
-src/pages/              Home, Technology, Pilot, NotFound
-src/components/         Nav, Footer, PilotForm, PwaPrompt, InstallButton, Ev (evidence tag), Logo
-src/lib/                env detection, routing-lab model, reveal hook
+src/content/data.ts     every claim on the site
+src/scene/              sim.ts (illustrative scene), ClusterScene.tsx (R3F), ClusterSVG.tsx (poster + fallback)
+src/sections/           Story (hero + scroll chapters), Sections (status, roadmap, pilot, founder)
+src/pages/              Home, Technology, Pilot, Privacy, Terms, NotFound
+src/components/         Nav, Footer, PilotForm, PwaPrompt, InstallButton, Logo
+src/lib/                env detection, reveal hook
 ```
 
-To change a figure, edit `src/content/data.ts`. Every figure carries one of the labels **Measured, Simulated, Target, Assumption, Modelled**, and the UI shows it.
+To change what the site claims, edit `src/content/data.ts`. Only publish results measured on real GPUs, and don't describe how ThermaCache works internally.
 
 Regenerate icons and the OG image after a logo change: `NODE_PATH=$(npm root -g) npm run icons` (uses Playwright's Chromium).
 
 ## Features
 
-- **Scroll story:** one sticky 3D canvas moves through five chapters (light traffic → cache-only hotspot → even spreading → ThermaCache P2C decision → telemetry loop). The scene is a labelled toy simulation ("Illustrative scene, not measured data").
-- **3D safety:** three.js loads on idle in a separate chunk, after an SVG isometric poster has already rendered. No WebGL, a lost context or `prefers-reduced-motion` all fall back gracefully. Low-tier devices get a lighter scene. Rendering pauses off-screen.
-- **Routing lab:** pick a policy and move traffic skew and load; a deterministic toy model shows cache hit rate against peak temperature.
-- **Evidence and limitations:** headline results with their labels, a benchmark table, and the three known weak spots stated plainly.
-- **Economics:** the +40% capacity assumption is the first thing you see. Then $3,044.70/GPU/yr with a proportional breakdown, TAM ($1.40B / $2.79B) kept apart from adoption scenarios.
+- **Scroll story:** one sticky 3D canvas moves through five chapters (light traffic, a cache-only hotspot, even spreading, the ThermaCache outcome, the drop-in gateway). The scene is an illustration, labelled "not measured data", and does not show how ThermaCache decides.
+- **3D safety:** three.js loads on idle in a separate chunk, after an SVG poster has rendered. No WebGL, a lost context or `prefers-reduced-motion` all fall back gracefully. Rendering pauses off-screen.
+- **Status:** the one result measured on real GPUs, and what has not been tested yet.
 - **Pilot form:** validation on blur, focus moves to the first error, draft autosaves in the browser, offline detection, honeypot, and honest messages for 503 / 429 / network errors. It never shows success unless the server confirms.
-- **PWA:** manifest, 192/512/maskable icons, Workbox precache of the app shell and fonts, SPA navigation fallback, install button where the browser supports it, update toast. Pages you have opened work offline. The form needs a connection and says so.
-- **Accessibility:** skip link, landmarks, visible focus rings, a mobile menu with focus trap, Esc and scroll lock, labelled inputs with `aria-describedby` errors, SVG alt text for each chapter, contrast-checked palette, reduced motion respected throughout.
-- **SEO:** per-route titles, meta description, canonical, Open Graph and Twitter card (1200×630), Organization and SoftwareApplication JSON-LD, robots.txt.
-
-## QA report (12 Dec 2026)
-
-Tested with Playwright + Chromium against the production build (`vite preview`) and the dev server (for `/api`), at **1440×900 desktop** and **390×844 mobile** (touch, mobile emulation).
-
-| Check | Result |
-|---|---|
-| `tsc -b`, `vite build` | Pass |
-| All home sections render, desktop and mobile; 3D canvas renders (SwiftShader WebGL) | Pass |
-| Horizontal overflow at 390px on `/`, `/technology`, `/pilot`, 404 | None (scrollWidth = 390) after fix |
-| Routes and per-route `<title>` | Pass |
-| No WebGL (`--disable-webgl`) | SVG poster shown, no canvas, no errors |
-| `prefers-reduced-motion: reduce` | Static frame, no reveal animations hidden, no errors |
-| Keyboard: first Tab | "Skip to content" |
-| Mobile menu: open, scroll lock, Esc closes and returns focus | Pass after fix |
-| Form: empty submit | 4 inline errors, focus on first field |
-| Form: no keys configured | HTTP 503 → "not set up… nothing was sent", answers kept |
-| Form: offline | Offline notice, submit disabled |
-| Form: server success (mocked 200) | Success state, draft cleared |
-| API: GET | 405 |
-| Service worker | Registers and activates; manifest valid |
-| Offline reload of `/technology` after first visit | Renders from cache |
-| Founder email in built output | Not present (`grep` of `dist/`) |
-| `npm audit --omit=dev` | 0 vulnerabilities |
-| Console | Only warnings: `THREE.Clock` deprecation from inside R3F, and GPU-stall notices from SwiftShader screenshots. No errors. |
-
-Bundle (gzip): main 116 KB JS + 9 KB CSS; motion features 22 KB (loaded after first paint); 3D chunk 245 KB (lazy, never on the critical path). Precache: 33 files, about 1.7 MB.
-
-Issues found and fixed during QA:
-- Mobile overflow of 10px from the economics breakdown amounts. Fixed by making the value column non-shrinking.
-- Mobile menu was clipped to zero height once the page had scrolled: the nav's `backdrop-filter` became the fixed sheet's containing block. Removed the filter.
-- Fallback SVG GPU labels were hard to read over the boxes. Added a dark halo.
-- Earlier passes: stage chips overlapping text on mobile, the lab colour ramp, the energy bar's proportions, the assumption tag wrapping, the hero heading size and a three.js chunk being preloaded on first visit.
-
-Not tested here: real iOS Safari or Android Chrome hardware, real GPU performance, a live Resend send (needs your key), and Lighthouse scores. Run Lighthouse on the deployed URL.
-
-`npm audit` (including dev dependencies) reports 4 moderate advisories in `workbox-build`'s `minimatch`. They are build-time only and not shipped to visitors.
+- **PWA:** manifest, icons, Workbox precache, install button where supported, update toast.
+- **Accessibility:** skip link, landmarks, visible focus rings, a mobile menu with focus trap, labelled inputs, SVG alt text, reduced motion respected.
+- **SEO:** per-route titles, meta description, canonical, Open Graph and Twitter card, JSON-LD, robots.txt.
 
 ## Known limitations
 
-- **GitHub link** points to `https://github.com/thermacache`, which could not be checked from the build environment. Confirm it, or change `GITHUB_URL` in `src/content/data.ts`.
 - **Domain** defaults to `thermacache.ai` (canonical, OG, JSON-LD, robots.txt). Change it if it differs.
 - **Email delivery** needs a Resend key and a verified sending domain. Until then the form honestly reports that nothing was sent.
 - **Rate limiting** is in memory per function instance: fine against casual abuse, not a hard guarantee. Add Vercel Firewall rules or Upstash if spam appears.
 - **No prerendered HTML per route.** Crawlers that do not run JS see the shared `index.html` head and the `<noscript>` summary. Add prerendering if `/technology` needs its own search snippet.
 - **3D bloom** is approximated with additive halos rather than a post-processing pass, to keep the chunk smaller and mobile GPUs cooler.
 - **Styling** uses plain CSS files per component, not CSS Modules. Class names are prefixed by section to avoid clashes.
-- **All 3D and lab numbers are illustrative,** from toy models. They are labelled that way and must not be quoted as results.
+- **All numbers in the 3D scene are illustrative.** They are labelled that way and must not be quoted as results.

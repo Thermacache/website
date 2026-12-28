@@ -191,7 +191,7 @@ function Cluster({ sim, policy, reduced }: { sim: SimState; policy: Policy; redu
       pulses.current.instanceMatrix.needsUpdate = true
       pulses.current.visible = policy === 'telemetry'
     }
-    // P2C candidates
+    // decision lines (illustration only)
     const d = sim.decision
     const showD = !!d && (policy === 'decide' || policy === 'telemetry')
     ;[candA, candB].forEach((r, j) => {
