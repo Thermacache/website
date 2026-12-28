@@ -179,7 +179,7 @@ export default function Story() {
             Instead of choosing between cache reuse and cool GPUs, ThermaCache aims to keep both: requests still go where their cache
             is, but not onto GPUs that are running too hot to serve them well.
           </p>
-          <p className="muted">The design is patent pending, so we do not publish how it works internally.</p>
+          <p className="muted">We do not publish how ThermaCache works internally.</p>
         </section>
 
         <section className="ch" data-ch={4} ref={reg(4)} aria-labelledby="ch4">

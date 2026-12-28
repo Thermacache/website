@@ -1,5 +1,5 @@
 // Site content. Only claims that have been measured on real GPUs go here,
-// stated without internal design details (patent pending).
+// stated without internal design details.
 
 export const GITHUB_URL = 'https://github.com/thermacache'
 

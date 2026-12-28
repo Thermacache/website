@@ -26,7 +26,7 @@ export default function Technology() {
             keep cache reuse high while keeping GPUs out of the heat that makes them slow down. It needs no changes to your models or
             CUDA code.
           </p>
-          <p className="muted">ThermaCache’s design is patent pending, so we do not publish how it works internally.</p>
+          <p className="muted">We do not publish how ThermaCache works internally.</p>
         </div>
       </section>
 
