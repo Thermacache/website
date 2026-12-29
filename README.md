@@ -1,3 +1,5 @@
+> **Moved.** The website now lives in [Thermacache/thermacache-website](https://github.com/Thermacache/thermacache-website). This repository is kept only for its history and will be retired.
+
 # ThermaCache AI website
 
 Marketing site and pilot-request flow for ThermaCache AI. It is a single-page React app with a scroll-driven 3D cluster story and a short status section that lists only results measured on real GPUs. It installs as a PWA, and one serverless function handles pilot requests.
