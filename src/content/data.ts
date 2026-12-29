@@ -9,8 +9,8 @@ export const status = {
   title: 'Where ThermaCache stands today.',
   intro: 'ThermaCache is in early development. These are the only results we publish, and we say plainly what has not been tested yet.',
   points: [
-    'On a test with two rented data-centre GPUs in December 2026, ThermaCache matched SGLang’s cache-aware router on response time and beat simple round-robin routing.',
-    'The GPUs in that test stayed cool enough that they never slowed down, so the benefit of steering work away from hot GPUs has not been measured yet. That is the next test.',
+    'On tests with rented data-centre GPUs in December 2026, ThermaCache matched SGLang’s cache-aware router on response time and beat simple round-robin routing. Those GPUs never got hot enough to slow down.',
+    'On a laptop GPU that really slows down when hot (it lost 22% of its clock from about 75°C), ThermaCache read the real temperature and moved work away from it. Whether that makes answers faster on real hardware is not shown yet.',
     'Pilots start by measuring your own traffic, so any result we report to you comes from your hardware.',
   ],
 }
@@ -19,8 +19,8 @@ export type Milestone = { when: string; title: string; body: string; state: 'don
 
 export const roadmap: Milestone[] = [
   { when: '2026', title: 'Prototype', body: 'Early prototypes and simulations.', state: 'done' },
-  { when: 'Dec 2026', title: 'First real-GPU tests', body: 'Tests on rented data-centre GPUs against SGLang’s cache-aware router and round-robin routing.', state: 'now' },
-  { when: 'Q1 2027', title: 'Heat testing and early access', body: 'Tests on GPUs that actually run hot, and an early developer preview.', state: 'next' },
+  { when: 'Dec 2026', title: 'First real-GPU tests', body: 'Tests on rented data-centre GPUs against SGLang’s cache-aware router and round-robin routing, and a first heat test on a laptop GPU that really throttles.', state: 'done' },
+  { when: 'Q1 2027', title: 'Clean heat test and shadow pilot', body: 'A repeatable heat test, and a shadow pilot where ThermaCache watches real data-centre traffic without routing it.', state: 'next' },
   { when: 'Then', title: 'Design-partner pilots', body: '14-day pilots on 2–8 GPU staging racks, using each partner’s own prompt traces.', state: 'next' },
 ]
 
